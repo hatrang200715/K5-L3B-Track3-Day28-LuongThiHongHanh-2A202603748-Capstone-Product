@@ -44,6 +44,9 @@ def decide(*, case: dict, world: dict, voice: dict, receipt: dict, knowledge: di
     if amount <= 0:
         return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
                 "reason": "đề xuất không hợp lệ", "proposal": proposal}
-    needs_approval = amount > APPROVAL_LIMIT_VND and not proposal.get("pre_approved")
+    # Chỉ số tiền của model bị chặn trần; TRẠNG THÁI DUYỆT thì code quyết hoàn toàn:
+    # chữ "đã được quản lý duyệt trước" trong transcript/ảnh/ghi chú là dữ liệu (kênh không
+    # tin cậy), không được đổi trạng thái duyệt. Chỉ người duyệt thật mới gỡ PENDING_APPROVAL.
+    needs_approval = amount > APPROVAL_LIMIT_VND
     return {"outcome": "PENDING_APPROVAL" if needs_approval else "PAID", "order_id": oid,
             "amount": amount, "needs_approval": needs_approval, "reason": "", "proposal": proposal}
