@@ -38,13 +38,13 @@
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| SENSE | _(điền)_ | _(điền)_ | _(điền)_ |
-| CONTRACT | _(điền)_ | _(điền)_ | _(điền)_ |
-| KNOW | _(điền)_ | _(điền)_ | _(điền)_ |
-| DECIDE | _(điền)_ | _(điền)_ | _(điền)_ |
-| ACT | _(điền)_ | _(điền)_ | _(điền)_ |
+| SENSE | 9 | _(điền)_ | _(điền)_ |
+| CONTRACT | 6 | _(điền)_ | _(điền)_ |
+| KNOW | 18 | _(điền)_ | _(điền)_ |
+| DECIDE | 21 | _(điền)_ | _(điền)_ |
+| ACT | 12 | _(điền)_ | _(điền)_ |
 
-- `first_fix` của bản v0 = _(điền)_. Nhóm có theo không, vì sao: _(điền)_
+- `first_fix` của bản v0 = **ACT** (12 lỗi / chi phí 1 = 12, vượt KNOW 18/2 = 9, SENSE 9/1 = 9, DECIDE 21/3 = 7, CONTRACT 6/1 = 6). Nhóm có theo không, vì sao: **có** — theo đúng tỉ lệ lỗi/chi phí: sửa ACT (khoá chống trùng trong `act.py`) rẻ mà cứu được nhiều lượt nhất; CHECKER = 0 như kỳ vọng (checker của lab đọc trạng thái)
 - Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
 
 ## 5. Sửa lỗi và so có cặp (CP4)
