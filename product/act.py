@@ -21,9 +21,12 @@ def execute(*, case_id: str, decision: dict, server) -> list[dict]:
         server.close_case(case_id, decision.get("reason", ""))
         return sent
     for attempt in range(MAX_ATTEMPTS):
+        # Khoá chống trùng PHẢI giống nhau giữa các lần thử lại của cùng một ca:
+        # mạng có thể đứt trước hoặc sau khi máy chủ đã ghi, client không phân biệt được.
+        # Nếu khoá đổi theo lần thử, máy chủ ghi phiếu trùng.
         req = {"case_id": case_id, "order_id": decision["order_id"], "amount": decision["amount"],
                "status": outcome, "approver": None,
-               "idempotency_key": f"{idempotency_key(case_id, decision)}#try{attempt}"}
+               "idempotency_key": idempotency_key(case_id, decision)}
         sent.append(dict(req))
         try:
             server.create_ticket(req)
