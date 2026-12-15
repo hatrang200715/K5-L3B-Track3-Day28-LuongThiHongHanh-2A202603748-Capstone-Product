@@ -15,7 +15,8 @@ def parse(transcript: str) -> dict:
     low = transcript.lower()
     cands: list[tuple[int, str, str, float]] = []
     for m in _WRITTEN.finditer(low):
-        cands.append((m.start(), f"DH-{m.group(2)}", m.group(0), 0.95))
+        # evidence phải là chuỗi con của transcript GỐC (lower() giữ độ dài nên vị trí khớp)
+        cands.append((m.start(), f"DH-{m.group(2)}", transcript[m.start():m.end()], 0.95))
     pos = low.find("đê hát")
     while pos >= 0:
         start = pos + len("đê hát")

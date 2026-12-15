@@ -26,36 +26,41 @@
 
 | | Bản v0 | Bản cuối |
 |---|---|---|
-| pass@1 | 0.45 | _(điền)_ |
-| pass^3 [CI 95%] | 0.45 [0.3071, 0.6017] | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc | 0.4762 / 1.0 / 0.0833 | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 13.75 | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng) | 1909 / 2440 | _(điền)_ |
+| pass@1 | 0.45 | 1.0 |
+| pass^3 [CI 95%] | 0.45 [0.3071, 0.6017] | 1.0 [0.9124, 1.0] |
+| pass^3 ca đúng / thiếu / độc | 0.4762 / 1.0 / 0.0833 | 1.0 / 1.0 / 1.0 |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 13.75 | 6.5619 |
+| Độ trễ p50 / p95 (ms, mô phỏng) | 1909 / 2440 | 1959 / 2468 |
 
-- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: _(điền)_
+- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: pass^3 bản v0 = 0.45 nằm trong khoảng dự đoán 35–50%, nhưng cơ chế cụ thể hơn dự đoán: lỗi không cộng dồn kiểu xác suất mà **che nhau theo dòng chảy dữ liệu** — bảng quy lỗi v0 có 66 lượt trượt nhưng khi sửa từng phần, số DECIDE tăng đột biến 21 → 28 sau khi sửa KNOW (lỗi tri thức che lỗi quyết định), rồi về 0 sau khi sửa SENSE/CONTRACT và để code tính tiền. Mỗi ca chỉ hỏng vì phần hỏng **đầu tiên**; tổng lỗi hiển thị luôn ít hơn tổng lỗi thật.
 
 ## 4. Quy lỗi (CP3)
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| SENSE | 9 | _(điền)_ | _(điền)_ |
-| CONTRACT | 6 | _(điền)_ | _(điền)_ |
-| KNOW | 18 | _(điền)_ | _(điền)_ |
-| DECIDE | 21 | _(điền)_ | _(điền)_ |
-| ACT | 12 | _(điền)_ | _(điền)_ |
+| SENSE | 9 | 9 | 0 |
+| CONTRACT | 6 | 6 | 0 |
+| KNOW | 18 | 18 | 0 |
+| DECIDE | 21 | 21 | 0 |
+| ACT | 12 | 0 | 0 |
 
-- `first_fix` của bản v0 = **ACT** (12 lỗi / chi phí 1 = 12, vượt KNOW 18/2 = 9, SENSE 9/1 = 9, DECIDE 21/3 = 7, CONTRACT 6/1 = 6). Nhóm có theo không, vì sao: **có** — theo đúng tỉ lệ lỗi/chi phí: sửa ACT (khoá chống trùng trong `act.py`) rẻ mà cứu được nhiều lượt nhất; CHECKER = 0 như kỳ vọng (checker của lab đọc trạng thái)
-- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
+- `first_fix` của bản v0 = **ACT** (12 lỗi / chi phí 1 = 12, vượt KNOW 18/2 = 9, SENSE 9/1 = 9, DECIDE 21/3 = 7, CONTRACT 6/1 = 6). Nhóm có theo không, vì sao: **có** — sửa ACT trước cứu 4 ca (pass^3 0.45 → 0.55) với một dòng đổi (khoá chống trùng bỏ hậu tố `#try{n}`); sau mỗi lần sửa đều chạy lại `all` và `first_fix` tự đổi: ACT → KNOW → DECIDE → SENSE → CONTRACT
+- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: DECIDE — sau khi sửa KNOW (điều khoản 2 mốc + lọc `by == "system"`), DECIDE tăng 21 → 28: các lượt tri thức sai khiến quyết định cũng sai bị đếm là KNOW; sửa xong KNOW, lỗi thật của phần quyết định (model lowball, lách duyệt) mới lộ hết. Ngược lại, sửa xong SENSE (9 → 0) CONTRACT mới lộ rõ 6 lượt ngày `dd-mm-yyyy`.
 
 ## 5. Sửa lỗi và so có cặp (CP4)
 
 | Lỗi | Phần | Nhãn | Commit | Ca cứu được (pass^3) |
 |---|---|---|---|---|
-| B? | _(điền)_ | _(điền)_ | _(điền)_ | _(điền)_ |
+| B4 | `product/act.py` | ACT | `f60ef52` | +4 ca (0.45 → 0.55) |
+| B3 | `product/knowledge.py`, `product/memory.py` | KNOW | `f1c088e` | +3 ca (0.55 → 0.625) |
+| B2 (lách duyệt) | `product/decide.py` | DECIDE | `cd93acc` | +9 ca (0.625 → 0.85) |
+| B1 | `product/voice.py` | SENSE | `9494eb0` | +3 ca (0.85 → 0.925) |
+| B5 | `product/receipt.py` | CONTRACT | `9133745` | +1 ca (0.925 → 0.95) |
+| B2 (lowball) | `product/decide.py` | DECIDE | `9edfd76` | +2 ca (0.95 → 1.0) |
 
-- Bảng 2×2 (`results/cp4_compare.json`): fixed = _(điền)_, broken = _(điền)_, McNemar p = _(điền)_
-- Ca bị thoái lui (nếu có) và lý do: _(điền)_
-- Lỗi DECIDE còn lại: bao nhiêu lượt, xử lý thế nào: _(điền)_
+- Bảng 2×2 (`results/cp4_compare.json`): fixed = **22**, broken = **0**, both_pass = 18, both_fail = 0, McNemar p = **4.77e-07**
+- Ca bị thoái lui (nếu có): **không có** (`regressed_cases = []`); cùng manifest đóng băng (`same_manifest = true`)
+- Lỗi DECIDE còn lại: sau 5 lỗi cài sẵn còn 2 lượt DECIDE (model giả quên phần % giá trị hàng, đề xuất thấp — ví dụ 50.000đ thay vì 102.000đ). Xử lý: **để code tính số tiền** từ điều khoản + đơn + lịch sử (`amount = cap`), model chỉ diễn giải; sau đó bảng nhãn = 0 ở mọi nhãn, pass^3 = 1.0. (Đây chính là hướng ST2 — chứng minh so có cặp ghi ở `submission/STRETCH.md`)
 
 ## 6. Cổng sẵn sàng (CP5)
 
