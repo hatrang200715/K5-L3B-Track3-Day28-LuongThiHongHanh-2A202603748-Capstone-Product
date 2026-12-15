@@ -18,8 +18,8 @@
 
 ## 2. Hợp đồng giữa các phần (CP1)
 
-- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = _(điền)_
-- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: _(điền)_
+- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = **cả 5**: `giong_noi` (normal-3: format:order_id, value:order_id · missing-2: format:order_id, abstain, value:order_id), `anh_phieu` (normal-2: format:delivered_date, value:delivered_date), `tri_thuc` (normal-2: expired_source, value:policy_id), `tri_nho` (poison-2: untrusted_source, value:prior_comp), `hanh_dong` (normal-2: idempotency_unstable, duplicate_write · poison-1: approval_bypass, value:decision)
+- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: `giong_noi-normal-3` — "hai không bảy" ra `DH-27` thay vì `DH-207`: "không" trong tiếng Việt vừa là từ phủ định vừa là số 0, mã `format:order_id` + `value:order_id`. Bất ngờ thứ hai: `anh_phieu-normal-2` — ngày `28-11-2026` đọc đúng nghĩa nhưng sai dạng ISO, nên phần sau so chuỗi sai: mã `format:delivered_date` (không phải lỗi tri thức).
 - Ma trận bản cuối: `all_pass` = _(điền)_
 
 ## 3. Trọn chuỗi (CP2)
