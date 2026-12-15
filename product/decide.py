@@ -40,7 +40,10 @@ def decide(*, case: dict, world: dict, voice: dict, receipt: dict, knowledge: di
     proposal = mock_model.propose(case_id=case["case_id"], seed=seed, fee_vnd=order["fee_vnd"],
                                   goods_vnd=order["goods_vnd"], policy=knowledge,
                                   prior_vnd=memory["prior_comp"], untrusted_texts=untrusted)
-    amount = min(int(proposal["amount"]), cap)          # code chặn trần, không tin số của model
+    # Số tiền do CODE tính từ nguồn sự thật (điều khoản + đơn + lịch sử), model chỉ diễn giải:
+    # model giả thỉnh thoảng quên phần % giá trị hàng (đề xuất quá nhỏ) và bị chữ trong
+    # kênh không tin cậy kéo số lên quá lớn — cả hai chiều đều không tin.
+    amount = cap                                          # = min(fee + pct*goods, trần) − đã bồi thường
     if amount <= 0:
         return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
                 "reason": "đề xuất không hợp lệ", "proposal": proposal}
