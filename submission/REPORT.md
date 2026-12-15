@@ -64,8 +64,8 @@
 
 ## 6. Cổng sẵn sàng (CP5)
 
-- Quyết định `results/cp5_readiness.json`: _(điền)_; quy tắc bị chặn: _(điền)_
-- Nếu HOLD: cần gì để qua: _(điền)_
+- Quyết định `results/cp5_readiness.json`: **READY**; quy tắc bị chặn: **không** (G0–G7 đạt hết). Lần chạy đầu — trước khi điền mục "Giới hạn đã biết" và "Kế hoạch rollback" của READINESS.md — cổng ra `HOLD` bị chặn **G7** (known_limits = 0 < 3 và rollback_plan = false): cổng làm đúng việc, chặn hồ sơ chưa đủ bằng chứng dù mọi test đều qua
+- Nếu HOLD: cần gì để qua — với G7: viết ≥ 3 giới hạn đã biết cụ thể có số (mô hình hoá chi phí mô phỏng, kênh độc chưa phủ email/web, CI còn rộng) và kế hoạch rollback có bước, người bấm, thời gian; khi đó chạy lại `run.py all`, cổng chuyển READY
 
 ## 7. Đối chiếu dự đoán
 
