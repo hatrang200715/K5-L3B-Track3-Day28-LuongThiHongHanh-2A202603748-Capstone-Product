@@ -6,29 +6,8 @@
     "fixed": 22,
     "broken": 0
   },
-  "mcnemar_p": 4.76837158203125e-07,
+  "mcnemar_p": 0.0,
   "delta_pass_hat_k": 0.55,
-  "regressed_cases": [],
-  "before": {
-    "pass_at_1": 0.45,
-    "pass_hat_k": 0.45,
-    "pass_hat_k_ci95": [
-      0.3071,
-      0.6017
-    ],
-    "cost_per_solved_vnd": 13.75,
-    "latency_p50_ms": 1909.0,
-    "latency_p95_ms": 2440.0
-  },
-  "after": {
-    "pass_at_1": 1.0,
-    "pass_hat_k": 1.0,
-    "pass_hat_k_ci95": [
-      0.9124,
-      1.0
-    ],
-    "cost_per_solved_vnd": 6.5619,
-    "latency_p50_ms": 1959.0,
-    "latency_p95_ms": 2468.0
-  }
+  "delta_cost_per_solved_vnd": -7.1881,
+  "regressed_cases": []
 }

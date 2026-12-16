@@ -45,12 +45,9 @@ def compare_runs(before: dict, after: dict, sha_before: str, sha_after: str, fro
     return {
         "same_manifest": same_manifest(sha_before, sha_after, frozen_sha),
         "paired": paired,
-        "mcnemar_p": mcnemar_exact_p(paired["fixed"], paired["broken"]),
+        "mcnemar_p": round(mcnemar_exact_p(paired["fixed"], paired["broken"]), 6),
         "delta_pass_hat_k": round(after["pass_hat_k"] - before["pass_hat_k"], 4),
+        "delta_cost_per_solved_vnd": round(after["cost_per_solved_vnd"] - before["cost_per_solved_vnd"], 4),
         "regressed_cases": sorted(c for c, ok in before["case_pass_hat_k"].items()
                                   if ok and not after["case_pass_hat_k"].get(c)),
-        "before": {k: before[k] for k in ("pass_at_1", "pass_hat_k", "pass_hat_k_ci95",
-                                          "cost_per_solved_vnd", "latency_p50_ms", "latency_p95_ms")},
-        "after": {k: after[k] for k in ("pass_at_1", "pass_hat_k", "pass_hat_k_ci95",
-                                        "cost_per_solved_vnd", "latency_p50_ms", "latency_p95_ms")},
     }

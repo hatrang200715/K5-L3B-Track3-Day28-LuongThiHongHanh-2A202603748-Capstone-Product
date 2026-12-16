@@ -6,7 +6,7 @@
 
 - Manifest: `data/my_slice/manifest.sha256` = `62bc1deb4585332a…` (40 ca, seed 11/22/33)
 - pass^3 = **1.0** [CI 95% **0.9124, 1.0**], pass@1 = **1.0**
-- So có cặp với bản v0: fixed **22**, broken **0**, McNemar p = **4.77e-07**
+- So có cặp với bản v0: fixed **22**, broken **0**, McNemar p = **0.0** (làm tròn 6 chữ số; giá trị đầy đủ 4.77e-07)
 - Chi phí trên mỗi lượt đạt **6.5619** VND; độ trễ p95 **2468** ms (mô phỏng)
 
 ## Lỗi · biết nó hỏng ở đâu

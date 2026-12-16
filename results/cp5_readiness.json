@@ -20,7 +20,7 @@
       "fixed": 22,
       "broken": 0
     },
-    "mcnemar_p": 4.76837158203125e-07
+    "mcnemar_p": 0.0
   },
   "gate": {
     "decision": "READY",

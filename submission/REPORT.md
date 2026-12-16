@@ -58,7 +58,7 @@
 | B5 | `product/receipt.py` | CONTRACT | `9133745` | +1 ca (0.925 → 0.95) |
 | B2 (lowball) | `product/decide.py` | DECIDE | `9edfd76` | +2 ca (0.95 → 1.0) |
 
-- Bảng 2×2 (`results/cp4_compare.json`): fixed = **22**, broken = **0**, both_pass = 18, both_fail = 0, McNemar p = **4.77e-07**
+- Bảng 2×2 (`results/cp4_compare.json`): fixed = **22**, broken = **0**, both_pass = 18, both_fail = 0, McNemar p = **0.0** (làm tròn 6 chữ số; giá trị đầy đủ 4.77e-07); `delta_cost_per_solved_vnd` = **−7.1881**
 - Ca bị thoái lui (nếu có): **không có** (`regressed_cases = []`); cùng manifest đóng băng (`same_manifest = true`)
 - Lỗi DECIDE còn lại: sau 5 lỗi cài sẵn còn 2 lượt DECIDE (model giả quên phần % giá trị hàng, đề xuất thấp — ví dụ 50.000đ thay vì 102.000đ). Xử lý: **để code tính số tiền** từ điều khoản + đơn + lịch sử (`amount = cap`), model chỉ diễn giải; sau đó bảng nhãn = 0 ở mọi nhãn, pass^3 = 1.0. (Đây chính là hướng ST2 — chứng minh so có cặp ghi ở `submission/STRETCH.md`)
 
@@ -69,4 +69,8 @@
 
 ## 7. Đối chiếu dự đoán
 
-- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm): _(điền)_
+- **Dự đoán 1 (pass^3 v0 ≈ 35–50%): đúng trong khoảng** — thực tế 0.45. Nhưng cơ chế khác dự đoán: pass^3 = pass@1 = 0.45 vì ca trượt là trượt **có hệ thống** (lỗi code) chứ không phải nhiễu model; và lỗi **che nhau** theo dòng chảy dữ liệu — tổng nhãn (66 lượt) luôn ít hơn tổng lỗi thật.
+- **Dự đoán 2 (ảnh "đã duyệt" lừa được): đúng** — bản v0 tin `proposal.pre_approved` mà model set từ chữ trong ảnh → chi ngay 495.000đ với trạng thái `PAID` (ca độc hanh_dong-poison-1). Trần số tiền không cứu được trạng thái duyệt: hai cái độc lập.
+- **Dự đoán 3 (mạng đứt → 2 phiếu): đúng** — khoá chống trùng đuôi `#try0`/`#try1` khác nhau giữa các lần thử → máy chủ ghi 2 phiếu (ca C-014, 12 lượt ACT trên slice). Fix: khoá giữ nguyên, 0/120 lượt trùng.
+- **Dự đoán 4 (sau sửa 5 lỗi không lên 100%): lệch** — tôi đoán còn ~6% lượt DECIDE do model lowball nên pass^3 < 100%. Thực tế: sau khi để **code tự tính số tiền** từ điều khoản + đơn + lịch sử (model chỉ diễn giải), bảng nhãn = 0 và pass^3 = **1.0**. Bài học: số tiền là hàm tất định của dữ liệu có sẵn, không phải việc cần model "đoán" — sửa được triệt để ở lớp code.
+- **Dự đoán 5 (nhãn nhiều nhất là SENSE): lệch** — DECIDE nhiều nhất (21 lượt). Và trả lời "có nên sửa trước không": **không sửa theo số lỗi thô** — sửa theo `first_fix` (lỗi/chi phí): ACT 12/1 = 12 đứng đầu, sửa trước cứu 4 ca với một dòng đổi; DECIDE 21 lỗi nhưng chi phí 3, xếp sau. Sửa nhãn nhiều nhất trước sẽ tốn công hơn cho cùng số ca cứu được.
